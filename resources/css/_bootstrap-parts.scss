@@ -1,0 +1,28 @@
+// Project theme values for Bootstrap (same identity as the Tailwind theme).
+$primary: #1E90FF;
+$danger: #DC2626;
+$success: #16A34A;
+$border-radius: 12px;
+
+// Keep the existing look: no extra label margin, alert border or focus glow.
+$input-color: inherit;
+$input-focus-color: inherit;
+$form-label-margin-bottom: 0;
+$alert-border-width: 0;
+$input-focus-box-shadow: none;
+$gutters: (0: 0, 2: .5rem, 3: .75rem, 4: 1rem);
+// Same placeholder tone the fields had before
+$input-placeholder-color: unquote("color-mix(in oklab, currentcolor 50%, transparent)");
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+
+// Only the parts the interface uses
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/forms/labels";
+@import "bootstrap/scss/forms/form-control";
+@import "bootstrap/scss/alert";

@@ -1,3 +1,6 @@
+/* Layer order: Bootstrap sits under Tailwind components and utilities */
+@layer theme, base, bootstrap, components, utilities;
+
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 

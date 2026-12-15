@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { createInertiaApp } from "@inertiajs/react";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "../css/bootstrap.scss";
 import { DirectionProvider } from "@/components/shell/DirectionContext";
 import { AppShell } from "@/components/shell/AppShell";
 import { ZoomGuard } from "@/components/layout/ZoomGuard";
@@ -53,7 +54,7 @@ if (typeof window !== "undefined" && typeof window.fetch === "function") {
 }
 
 createInertiaApp({
-  title: (title) => (title ? `${title}` : "Along — Carpool Your Way"),
+  title: (title) => (title ? `${title}` : "Along — شارك رحلتك على طريقتك | Carpool your way."),
   resolve: (name) => {
     const pages = import.meta.glob("./Pages/**/*.tsx", { eager: true }) as Record<
       string,

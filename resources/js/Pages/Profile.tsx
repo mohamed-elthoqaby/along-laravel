@@ -242,8 +242,10 @@ export default function ProfilePage() {
       )}
 
       {/* 3-Column Stats Card */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="along-card p-4 text-center">
+      <div>
+      <div className="row g-3 g-sm-4">
+        <div className="col-4">
+        <div className="along-card h-full p-4 text-center">
           <p className="text-2xl font-extrabold text-[#050412]">
             {user.stats.completedRides}
           </p>
@@ -251,7 +253,9 @@ export default function ProfilePage() {
             {t.profile.ridesCompleted}
           </p>
         </div>
-        <div className="along-card p-4 text-center">
+        </div>
+        <div className="col-4">
+        <div className="along-card h-full p-4 text-center">
           <p className="flex items-center justify-center gap-1 text-2xl font-extrabold text-[#050412]">
             <Star className="h-5 w-5 fill-[#F59E0B] text-[#F59E0B]" />
             {user.stats.averageRating !== null
@@ -262,7 +266,9 @@ export default function ProfilePage() {
             {t.profile.ratingLabel(user.stats.totalReviews)}
           </p>
         </div>
-        <div className="along-card p-4 text-center">
+        </div>
+        <div className="col-4">
+        <div className="along-card h-full p-4 text-center">
           <p className="text-2xl font-extrabold text-[#16A34A]">
             {user.stats.reliabilityPct}%
           </p>
@@ -270,6 +276,8 @@ export default function ProfilePage() {
             {t.profile.reliabilityLabel}
           </p>
         </div>
+        </div>
+      </div>
       </div>
 
       {/* Deterministic Overview Card */}
@@ -396,11 +404,12 @@ export default function ProfilePage() {
           </div>
 
           {user.vehicles.length > 0 && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+            <div className="row g-3">
               {user.vehicles.map((v) => (
+                <div key={v.id} className="col-12 col-sm-6">
                 <div
-                  key={v.id}
-                  className="rounded-[12px] border border-[#DCE3EE] bg-[#F7F9FC] p-3.5 text-sm"
+                  className="h-full rounded-[12px] border border-[#DCE3EE] bg-[#F7F9FC] p-3.5 text-sm"
                 >
                   <p className="font-bold text-[#050412]">
                     {v.color} {v.make} {v.model} ({v.year})
@@ -415,7 +424,9 @@ export default function ProfilePage() {
                     )}
                   </p>
                 </div>
+                </div>
               ))}
+            </div>
             </div>
           )}
 

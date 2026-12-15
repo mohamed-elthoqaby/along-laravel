@@ -1,0 +1,10 @@
+// Bootstrap 5.3: responsive grid, form controls and alerts.
+// It lives in its own cascade layer, so Tailwind utilities keep priority
+// and Bootstrap's own reset is not loaded.
+@use "sass:meta";
+
+@layer theme, base, bootstrap, components, utilities;
+
+@layer bootstrap {
+  @include meta.load-css("bootstrap-parts");
+}

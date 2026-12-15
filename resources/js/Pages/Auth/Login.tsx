@@ -57,7 +57,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-[12px] bg-[#FEE2E2] p-3 text-sm font-medium text-[#DC2626]">
+          <div role="alert" className="alert alert-danger mb-4 rounded-[12px] bg-[#FEE2E2] p-3 text-sm font-medium text-[#DC2626]">
             {error}
           </div>
         )}
@@ -66,7 +66,7 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="login-email"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.emailLabel}
             </label>
@@ -78,14 +78,14 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-3 text-left text-sm text-[#050412] focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-3 text-left text-sm text-[#050412] focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="login-password"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.passwordLabel}
             </label>
@@ -97,7 +97,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t.auth.passwordPlaceholder}
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-3 text-left text-sm text-[#050412] focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-3 text-left text-sm text-[#050412] focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 

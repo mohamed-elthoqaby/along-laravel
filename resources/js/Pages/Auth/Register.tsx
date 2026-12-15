@@ -64,7 +64,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-[12px] bg-[#FEE2E2] p-3 text-sm font-medium text-[#DC2626]">
+          <div role="alert" className="alert alert-danger mb-4 rounded-[12px] bg-[#FEE2E2] p-3 text-sm font-medium text-[#DC2626]">
             {error}
           </div>
         )}
@@ -72,7 +72,7 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Explicit Passenger vs Driver Role Selector */}
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]">
+            <label className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]">
               {t.auth.registeringAs}
             </label>
             <div className="mt-2 grid grid-cols-2 gap-3">
@@ -138,7 +138,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="reg-name"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.fullNameLabel}
             </label>
@@ -149,14 +149,14 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t.auth.fullNamePlaceholder}
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-sm focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-sm focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="reg-email"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.emailLabel}
             </label>
@@ -168,14 +168,14 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="reg-phone"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.phoneLabel}
             </label>
@@ -187,14 +187,14 @@ export default function RegisterPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+201000000000"
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="reg-password"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.passwordLabel}
             </label>
@@ -207,14 +207,14 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t.auth.minPasswordPlaceholder}
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-left text-sm focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="reg-bio"
-              className="block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
+              className="form-label block text-[11px] font-semibold uppercase tracking-wider text-[#5E6878]"
             >
               {t.auth.bioLabel}
             </label>
@@ -224,7 +224,7 @@ export default function RegisterPage() {
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder={t.auth.bioPlaceholder}
-              className="mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-sm focus:border-[#1E90FF] focus:outline-none"
+              className="form-control mt-1.5 w-full rounded-[12px] border border-[#DCE3EE] bg-white px-3.5 py-2.5 text-sm focus:border-[#1E90FF] focus:outline-none"
             />
           </div>
 

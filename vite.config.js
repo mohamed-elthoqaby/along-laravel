@@ -13,6 +13,15 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ],
+    css: {
+        preprocessorOptions: {
+            // Bootstrap 5.3 still uses older Sass syntax internally
+            scss: {
+                quietDeps: true,
+                silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
+            },
+        },
+    },
     resolve: {
         alias: {
             '@': path.resolve(import.meta.dirname, 'resources/js'),

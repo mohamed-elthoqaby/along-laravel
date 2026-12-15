@@ -2,194 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>إنشاء حساب جديد | Along — شارك رحلتك على طريقتك</title>
-
-  <!-- استدعاء خط Cairo العربي وخط Plus Jakarta Sans من Google Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إنشاء حساب في Along | Along</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-
-  <!-- ربط ملف التنسيقات الرئيسي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 (نسخة RTL) وأيقونات Bootstrap ثم تنسيقات المشروع -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ====================================================================
-       شريط التنقل العلوي باستخدام Flexbox
-       ==================================================================== -->
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand-logo" aria-label="Along الرئيسية">
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="12" fill="#050412" />
-          <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round" />
-          <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF" />
+  <div class="app app-page">
+    <!-- الشريط الجانبي (يظهر في الشاشات الكبيرة) -->
+    <aside class="rail">
+      <a class="logo" href="index.html" title="Along">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#050412"/>
+          <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF"/>
         </svg>
-        <span class="brand-text">
-          <span class="brand-name">Along</span>
-          <span class="brand-tagline">شارك رحلتك على طريقتك</span>
-        </span>
       </a>
-
-      <nav aria-label="القائمة الرئيسية">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
-          <li><a href="profile.html#trips" class="nav-link">رحلاتي</a></li>
-          <li><a href="publish.html" class="nav-link">انشر رحلة</a></li>
-          <li><a href="profile.html" class="nav-link">الملف الشخصي</a></li>
-        </ul>
+      <nav class="rail-nav" aria-label="القائمة الرئيسية">
+        <a class="rail-link" href="index.html" data-nav="explore" title="الرئيسية والخريطة" aria-label="الرئيسية والخريطة"><i class="bi bi-geo-alt"></i></a>
+        <a class="rail-link" href="index.html?mode=rides" data-nav="rides" title="رحلاتي" aria-label="رحلاتي"><i class="bi bi-calendar2-check"></i></a>
+        <a class="rail-link rail-publish" href="publish.html" data-nav="publish" title="انشر رحلة" aria-label="انشر رحلة"><i class="bi bi-plus-lg"></i></a>
+        <a class="rail-link" href="chat.html" data-nav="chat" title="المحادثات" aria-label="المحادثات"><i class="bi bi-chat"></i><span class="unread">2</span></a>
+        <a class="rail-link" href="profile.html" data-nav="profile" title="الملف الشخصي" aria-label="الملف الشخصي"><i class="bi bi-person"></i></a>
       </nav>
-
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-secondary btn-sm">تسجيل الدخول</a>
-        <a href="register.html" class="btn btn-primary btn-sm">إنشاء حساب</a>
+      <div class="rail-auth">
+        <a class="rail-login" href="login.html"><i class="bi bi-box-arrow-in-right"></i>تسجيل الدخول</a>
+        <a class="rail-register" href="register.html"><i class="bi bi-person-plus"></i>إنشاء حساب</a>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- ====================================================================
-       بطاقة إنشاء حساب جديد المتمركزة بالمنتصف باستخدام Flexbox
-       ==================================================================== -->
-  <main class="auth-container">
-    <section class="auth-card" aria-labelledby="register-heading">
-
-      <div class="auth-header">
-        <a href="index.html" class="brand-logo" aria-label="Along الرئيسية">
-          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="48" height="48" rx="12" fill="#050412" />
-            <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round" />
-            <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF" />
-          </svg>
-          <span class="brand-text">
-            <span class="brand-name">Along</span>
-            <span class="brand-tagline">شارك رحلتك على طريقتك</span>
-          </span>
-        </a>
-        <h1 id="register-heading">إنشاء حساب في Along</h1>
-        <p>اختر نوع حسابك للبدء في حجز المقاعد أو عرض الرحلات بين المدن.</p>
-      </div>
-
-      <!-- نموذج التسجيل باستخدام عناصر HTML5 القياسية -->
-      <form action="profile.html" method="get" class="auth-form">
-
-        <!-- اختيار نوع الحساب (راكب / سائق) عبر أزرار راديو -->
-        <div class="form-group">
-          <span class="field-label">أرغب في التسجيل كـ</span>
-          <div class="choice-grid-2">
-            <label class="choice-card" for="role-passenger">
-              <input type="radio" id="role-passenger" name="role" value="PASSENGER" checked>
-              <span>
-                <span class="choice-title">راكب</span>
-                <span class="choice-desc">ابحث عن رحلات واحجز مقعدك</span>
-              </span>
-            </label>
-
-            <label class="choice-card" for="role-driver">
-              <input type="radio" id="role-driver" name="role" value="DRIVER">
-              <span>
-                <span class="choice-title">سائق</span>
-                <span class="choice-desc">انشر رحلاتك وشارك التكلفة</span>
-              </span>
-            </label>
+    <main class="page">
+      <section class="al-card auth-card">
+        <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+          <div class="text-end"><p class="fw-bold fs-6 mb-0">Along</p><p class="ride-meta">شارك رحلتك على طريقتك</p></div>
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#050412"/>
+          <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF"/>
+        </svg>
+        </div>
+        <h1 class="h5 fw-bold text-center">إنشاء حساب في Along</h1>
+        <p class="text-secondary text-center mb-4">اختر الطريقة التي ترغب في استخدام Along بها.</p>
+        <div id="auth-success" class="alert alert-success d-none" role="status">البيانات صحيحة، جاري تحويلك (نسخة عرض ثابتة).</div>
+        <form id="auth-form" method="post" novalidate>
+          <p class="form-label">أرغب في التسجيل كـ</p>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="role" id="role-passenger" value="PASSENGER" checked>
+              <label class="role-card" for="role-passenger"><i class="bi bi-geo-alt"></i><span class="d-block fw-bold">راكب</span><span class="ride-meta">أريد البحث عن رحلات وحجز مقاعد في طريقي</span></label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="role" id="role-driver" value="DRIVER">
+              <label class="role-card" for="role-driver"><i class="bi bi-car-front"></i><span class="d-block fw-bold">سائق</span><span class="ride-meta">لدي سيارة وأريد نشر رحلات ومشاركة التكلفة</span></label>
+            </div>
           </div>
-        </div>
+          <div class="mb-3">
+            <label class="form-label" for="name">الاسم الكامل</label>
+            <input type="text" class="form-control py-2" id="name" name="name" placeholder="اسمك الثلاثي أو الثنائي" minlength="2" autocomplete="name" required>
+            <div class="invalid-feedback">اكتب اسمك (حرفان على الأقل)</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">البريد الإلكتروني</label>
+            <input type="email" class="form-control py-2" id="email" name="email" placeholder="you@example.com" dir="ltr" autocomplete="email" required>
+            <div class="invalid-feedback">اكتب بريداً إلكترونياً صحيحاً</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="phone">رقم الهاتف المحمول</label>
+            <input type="tel" class="form-control py-2" id="phone" name="phone" placeholder="+201000000000" dir="ltr" pattern="(\+20|0)\s?1[0125][0-9\s]{8,11}" autocomplete="tel" required>
+            <div class="invalid-feedback">اكتب رقم موبايل مصري صحيح</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">كلمة المرور</label>
+            <input type="password" class="form-control py-2" id="password" name="password" placeholder="6 أحرف على الأقل" minlength="6" autocomplete="new-password" required>
+            <div class="invalid-feedback">كلمة المرور 6 أحرف على الأقل</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="bio">نبذة مختصرة (اختياري)</label>
+            <input type="text" class="form-control py-2" id="bio" name="bio" placeholder="مسافر يومياً، ملتزم بالمواعيد وودود">
+            
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2 mt-2">إنشاء الحساب</button>
+        </form>
+        <p class="text-center text-secondary mt-3">لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+      </section>
+    </main>
+  </div>
 
-        <div class="form-group">
-          <label for="reg-name" class="field-label">الاسم الكامل</label>
-          <input
-            type="text"
-            id="reg-name"
-            name="name"
-            class="form-control"
-            placeholder="مثال: سلمى محمود"
-            minlength="2"
-            autocomplete="name"
-            required
-          >
-        </div>
+  <!-- الشريط العائم (يظهر في الموبايل) -->
+  <nav class="dock" aria-label="شريط التنقل">
+    <a class="rail-link" href="index.html" data-nav="explore" title="الرئيسية والخريطة" aria-label="الرئيسية والخريطة"><i class="bi bi-geo-alt"></i></a>
+    <a class="rail-link" href="index.html?mode=rides" data-nav="rides" title="رحلاتي" aria-label="رحلاتي"><i class="bi bi-calendar2-check"></i></a>
+    <a class="rail-link rail-publish" href="publish.html" data-nav="publish" title="انشر رحلة" aria-label="انشر رحلة"><i class="bi bi-plus-lg"></i></a>
+    <a class="rail-link" href="chat.html" data-nav="chat" title="المحادثات" aria-label="المحادثات"><i class="bi bi-chat"></i><span class="unread">2</span></a>
+    <a class="rail-link" href="profile.html" data-nav="profile" title="الملف الشخصي" aria-label="الملف الشخصي"><i class="bi bi-person"></i></a>
+  </nav>
 
-        <div class="form-group">
-          <label for="reg-email" class="field-label">البريد الإلكتروني</label>
-          <input
-            type="email"
-            id="reg-email"
-            name="email"
-            dir="ltr"
-            class="form-control"
-            placeholder="salma@along.eg"
-            autocomplete="email"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="reg-phone" class="field-label">رقم الهاتف المحمول</label>
-          <input
-            type="tel"
-            id="reg-phone"
-            name="phone"
-            dir="ltr"
-            class="form-control"
-            placeholder="+20 101 111 2222"
-            autocomplete="tel"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="reg-password" class="field-label">كلمة المرور</label>
-          <input
-            type="password"
-            id="reg-password"
-            name="password"
-            dir="ltr"
-            class="form-control"
-            placeholder="8 أحرف على الأقل"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="reg-bio" class="field-label">نبذة مختصرة عنك (اختياري)</label>
-          <input
-            type="text"
-            id="reg-bio"
-            name="bio"
-            class="form-control"
-            placeholder="أسافر أسبوعياً بين الزقازيق والقاهرة، ملتزم بالمواعيد"
-          >
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب الآن</button>
-      </form>
-
-      <div class="auth-footer">
-        <p>لديك حساب بالفعل؟ <a href="login.html"><strong>تسجيل الدخول</strong></a></p>
-      </div>
-
-    </section>
-  </main>
-
-  <!-- ====================================================================
-       تذييل الصفحة السفلي
-       ==================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 <strong>Along لمشاركة الرحلات</strong> &mdash; شارك رحلتك على طريقتك.</p>
-      <ul class="footer-links">
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="publish.html">انشر رحلة</a></li>
-        <li><a href="profile.html">الملف الشخصي</a></li>
-        <li><a href="login.html">تسجيل الدخول</a></li>
-        <li><a href="register.html">إنشاء حساب</a></li>
-      </ul>
-    </div>
-  </footer>
-
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

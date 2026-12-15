@@ -2,288 +2,182 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>انشر رحلة جديدة | Along — شارك رحلتك على طريقتك</title>
-
-  <!-- استدعاء خط Cairo العربي وخط Plus Jakarta Sans من Google Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>انشر رحلة | Along</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-
-  <!-- ربط ملف التنسيقات الرئيسي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 (نسخة RTL) وأيقونات Bootstrap ثم تنسيقات المشروع -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ====================================================================
-       شريط التنقل العلوي باستخدام Flexbox
-       ==================================================================== -->
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand-logo" aria-label="Along الرئيسية">
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="12" fill="#050412" />
-          <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round" />
-          <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF" />
+  <div class="app app-map has-publish">
+    <!-- الشريط الجانبي (يظهر في الشاشات الكبيرة) -->
+    <aside class="rail">
+      <a class="logo" href="index.html" title="Along">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#050412"/>
+          <path d="M14 35L22.2 14.5C23.1 12.2 26.3 12.2 27.2 14.5L34.5 35" stroke="#1E90FF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 27.5C21 25 25.5 25 29.5 27.5" stroke="#8DCCFF" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="34.5" cy="14.5" r="3.6" fill="#1E90FF"/>
         </svg>
-        <span class="brand-text">
-          <span class="brand-name">Along</span>
-          <span class="brand-tagline">شارك رحلتك على طريقتك</span>
-        </span>
       </a>
-
-      <nav aria-label="القائمة الرئيسية">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
-          <li><a href="profile.html#trips" class="nav-link">رحلاتي</a></li>
-          <li><a href="publish.html" class="nav-link active">انشر رحلة</a></li>
-          <li>
-            <a href="chat.html" class="nav-link nav-link-with-badge">
-              المحادثات
-              <span class="nav-badge" aria-label="رسالتان غير مقروءتين">2</span>
-            </a>
-          </li>
-          <li><a href="profile.html" class="nav-link">الملف الشخصي</a></li>
-        </ul>
+      <nav class="rail-nav" aria-label="القائمة الرئيسية">
+        <a class="rail-link" href="index.html" data-nav="explore" title="الرئيسية والخريطة" aria-label="الرئيسية والخريطة"><i class="bi bi-geo-alt"></i></a>
+        <a class="rail-link" href="index.html?mode=rides" data-nav="rides" title="رحلاتي" aria-label="رحلاتي"><i class="bi bi-calendar2-check"></i></a>
+        <a class="rail-link rail-publish active" href="publish.html" data-nav="publish" title="انشر رحلة" aria-label="انشر رحلة"><i class="bi bi-plus-lg"></i></a>
+        <a class="rail-link" href="chat.html" data-nav="chat" title="المحادثات" aria-label="المحادثات"><i class="bi bi-chat"></i><span class="unread">2</span></a>
+        <a class="rail-link" href="profile.html" data-nav="profile" title="الملف الشخصي" aria-label="الملف الشخصي"><i class="bi bi-person"></i></a>
       </nav>
-
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-secondary btn-sm">تسجيل الدخول</a>
-        <a href="register.html" class="btn btn-primary btn-sm">إنشاء حساب</a>
+      <div class="rail-auth">
+        <a class="rail-login" href="login.html"><i class="bi bi-box-arrow-in-right"></i>تسجيل الدخول</a>
+        <a class="rail-register" href="register.html"><i class="bi bi-person-plus"></i>إنشاء حساب</a>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- ====================================================================
-       نموذج نشر رحلة جديدة مقسّم دلالياً بوسوم <fieldset> و <legend>
-       ==================================================================== -->
-  <main class="main-content">
-    <div class="container">
-
-      <div class="page-intro">
-        <h1>انشر رحلة جديدة</h1>
-        <p>اعرض المقاعد الفارغة في سيارتك وشارك تكلفة الوقود مع ركاب موثّقين في نفس اتجاهك.</p>
+    <!-- لوحة نشر رحلة -->
+    <section class="panel" id="publish-panel">
+      <button type="button" class="sheet-handle" aria-label="تكبير أو تصغير اللوحة"></button>
+      <div class="panel-head d-flex justify-content-between align-items-center">
+        <h1 class="panel-title">انشر رحلة جديدة</h1>
+        <a class="chip" href="index.html"><i class="bi bi-arrow-right"></i>العودة لقائمة الرحلات</a>
       </div>
 
-      <!-- مؤشر خطوات نشر الرحلة باستخدام Flexbox -->
-      <ol class="stepper" aria-label="خطوات نشر الرحلة">
-        <li class="step-item completed"><span class="step-circle">1</span> المسار</li>
-        <li class="step-item completed"><span class="step-circle">2</span> الموعد</li>
-        <li class="step-item active"><span class="step-circle">3</span> المقاعد والسعر</li>
-        <li class="step-item"><span class="step-circle">4</span> السيارة والشنطة</li>
-        <li class="step-item"><span class="step-circle">5</span> مميزات الرحلة</li>
-      </ol>
+      <form id="publish-form" class="panel-body" novalidate>
+        <fieldset class="al-card mb-3">
+          <legend class="h6 fw-bold">المسار</legend>
+          <div class="d-flex gap-2 mb-2">
+            <button type="button" class="chip chip-info" data-pick="origin"><i class="bi bi-pin-map"></i>تحديد الانطلاق على الخريطة</button>
+            <button type="button" class="chip chip-info" data-pick="destination"><i class="bi bi-pin-map"></i>تحديد الوجهة</button>
+          </div>
+          <label class="form-label" for="origin">من (نقطة الانطلاق)</label>
+          <input type="text" class="form-control mb-2" id="origin" name="origin" required>
+          <label class="form-label" for="destination">إلى (الوجهة)</label>
+          <input type="text" class="form-control" id="destination" name="destination" required>
+          <div class="invalid-feedback">اكتب وجهة مختلفة عن نقطة الانطلاق</div>
+        </fieldset>
 
-      <!-- نموذج HTML5 متكامل مع التحقق التلقائي من الحقول -->
-      <form action="profile.html" method="get">
+        <fieldset class="al-card mb-3">
+          <legend class="h6 fw-bold">متى موعد انطلاق رحلتك؟</legend>
+          <label class="form-label" for="departure">تاريخ ووقت التحرك</label>
+          <input type="datetime-local" class="form-control" id="departure" name="departure" required>
+          <div class="invalid-feedback">يجب أن يكون موعد التحرك في المستقبل</div>
+        </fieldset>
 
-        <!-- القسم الأول: نقطة الانطلاق والوجهة -->
-        <fieldset class="form-fieldset">
-          <legend class="form-legend">1. مسار الرحلة ونقاط الالتقاء</legend>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="origin" class="field-label">من (نقطة الانطلاق)</label>
-              <input
-                type="text"
-                id="origin"
-                name="origin"
-                class="form-control"
-                placeholder="مثال: الزقازيق - بوابة الجامعة الرئيسية"
-                required
-              >
+        <fieldset class="al-card mb-3">
+          <legend class="h6 fw-bold">عدد المقاعد وسعر المقعد</legend>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label" for="total-seats">المقاعد المتاحة للركاب</label>
+              <input type="number" class="form-control" id="total-seats" name="seats" min="1" max="4" value="3" required>
+              <div class="invalid-feedback">من 1 إلى 4 مقاعد</div>
             </div>
-
-            <div class="form-group">
-              <label for="destination" class="field-label">إلى (الوجهة النهائية)</label>
-              <input
-                type="text"
-                id="destination"
-                name="destination"
-                class="form-control"
-                placeholder="مثال: القاهرة - ميدان رمسيس"
-                required
-              >
+            <div class="col-6">
+              <label class="form-label" for="seat-price">سعر المقعد (ج.م)</label>
+              <input type="number" class="form-control" id="seat-price" name="price" min="0" step="5" value="95" required>
+              <div class="invalid-feedback">السعر صفر أو أكثر</div>
             </div>
+          </div>
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" role="switch" id="instant" checked>
+            <label class="form-check-label fw-bold" for="instant">تفعيل الحجز الفوري التلقائي</label>
           </div>
         </fieldset>
 
-        <!-- القسم الثاني: تاريخ ووقت التحرك -->
-        <fieldset class="form-fieldset">
-          <legend class="form-legend">2. التاريخ ووقت التحرك</legend>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="departure-date" class="field-label">تاريخ الرحلة</label>
-              <input
-                type="date"
-                id="departure-date"
-                name="departure_date"
-                class="form-control"
-                value="2026-12-06"
-                required
-              >
-            </div>
+        <fieldset class="al-card mb-3">
+          <legend class="h6 fw-bold">السيارة وسعة الشنطة الخلفية</legend>
+          <label class="form-label" for="vehicle">سيارتك</label>
+          <select class="form-select mb-2" id="vehicle" name="vehicle" required>
+            <option value="Silver Hyundai Elantra CN7">Silver Hyundai Elantra CN7 — س ج أ 4821</option>
+            <option value="Silver Toyota Corolla">Silver Toyota Corolla — ر ق م 9154</option>
+          </select>
+          <label class="form-label" for="units">أقصى سعة للشنط بالوحدات (صغيرة=1، متوسطة=2، كبيرة=3)</label>
+          <input type="number" class="form-control" id="units" name="units" min="0" max="20" value="7" required>
+          <div class="invalid-feedback">من 0 إلى 20 وحدة</div>
+        </fieldset>
 
-            <div class="form-group">
-              <label for="departure-time" class="field-label">وقت الانطلاق</label>
-              <input
-                type="time"
-                id="departure-time"
-                name="departure_time"
-                class="form-control"
-                value="08:00"
-                required
-              >
+        <fieldset class="al-card mb-3">
+          <legend class="h6 fw-bold">مميزات الرحلة والخصوصية</legend>
+          <div class="mb-2">
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" id="am-1" name="amenity" checked>
+              <label class="form-check-label" for="am-1">تكييف</label>
             </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" id="am-2" name="amenity" checked>
+              <label class="form-check-label" for="am-2">مقعدان بالخلف كحد أقصى</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" id="am-3" name="amenity">
+              <label class="form-check-label" for="am-3">حيوانات أليفة</label>
+            </div>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="live" checked>
+            <label class="form-check-label" for="live">مشاركة الموقع المباشر مع الركاب المؤكدين</label>
           </div>
         </fieldset>
 
-        <!-- القسم الثالث: عدد المقاعد وسعر المقعد بالجنيه المصري -->
-        <fieldset class="form-fieldset">
-          <legend class="form-legend">3. المقاعد المتاحة وسعر المقعد (ج.م)</legend>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="total-seats" class="field-label">عدد المقاعد المتاحة للركاب</label>
-              <input
-                type="number"
-                id="total-seats"
-                name="total_seats"
-                class="form-control"
-                min="1"
-                max="6"
-                value="3"
-                required
-              >
-              <span class="form-hint">نصيحة: خصص مقعدين بالخلف كحد أقصى لراحة أكبر للركاب.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="seat-price" class="field-label">سعر المقعد الواحد (ج.م)</label>
-              <input
-                type="number"
-                id="seat-price"
-                name="price"
-                class="form-control"
-                min="0"
-                step="5"
-                value="95"
-                required
-              >
-              <span class="form-hint">السعر المعتاد لمسار الزقازيق &harr; القاهرة يتراوح بين 85 و110 ج.م.</span>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- القسم الرابع: بيانات السيارة وسعة الشنطة الخلفية -->
-        <fieldset class="form-fieldset">
-          <legend class="form-legend">4. السيارة وسعة شنطة الأمتعة</legend>
-          <div class="form-row-3">
-            <div class="form-group">
-              <label for="vehicle-select" class="field-label">اختر سيارتك المسجلة</label>
-              <select id="vehicle-select" name="vehicle" class="form-control" required>
-                <option value="elantra-2023">هيونداي إلنترا CN7 (2023) — س ج أ 4821</option>
-                <option value="cerato-2022">كيا سيراتو (2022) — ر ق م 9154</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="trunk-units" class="field-label">أقصى سعة للشنط (بالوحدات)</label>
-              <input
-                type="number"
-                id="trunk-units"
-                name="max_luggage_units"
-                class="form-control"
-                min="0"
-                max="20"
-                value="7"
-                required
-              >
-              <span class="form-hint">شنطة صغيرة = 1، متوسطة = 2، كبيرة = 3 وحدات.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="trunk-desc" class="field-label">وصف مساحة الشنطة</label>
-              <input
-                type="text"
-                id="trunk-desc"
-                name="trunk_description"
-                class="form-control"
-                value="شنطة واسعة تتسع لحقيبتين كبيرتين وحقيبة ظهر"
-                required
-              >
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- القسم الخامس: مميزات الرحلة ومشاركة الموقع المباشر -->
-        <fieldset class="form-fieldset">
-          <legend class="form-legend">5. مميزات الرحلة وتفضيلات السائق</legend>
-          <div class="amenity-list">
-            <label class="amenity-item" for="amenity-ac">
-              <span>&#10052; تكييف هواء مفعّل</span>
-              <input type="checkbox" id="amenity-ac" name="amenities" value="AC" checked>
-            </label>
-
-            <label class="amenity-item" for="amenity-backseat">
-              <span>&#128186; مقعدان بالخلف كحد أقصى</span>
-              <input type="checkbox" id="amenity-backseat" name="amenities" value="Max 2 in back" checked>
-            </label>
-
-            <label class="amenity-item" for="amenity-pets">
-              <span>&#128062; مسموح بالحيوانات الأليفة</span>
-              <input type="checkbox" id="amenity-pets" name="amenities" value="Pets allowed">
-            </label>
-
-            <label class="amenity-item" for="amenity-instant">
-              <span>&#9889; تفعيل الحجز الفوري التلقائي</span>
-              <input type="checkbox" id="amenity-instant" name="amenities" value="Instant booking" checked>
-            </label>
-          </div>
-
-          <div class="mt-md">
-            <label class="checkbox-inline" for="live-eta">
-              <input type="checkbox" id="live-eta" name="live_eta" value="1" checked>
-              <span>مشاركة الموقع المباشر ووقت الوصول المتوقع مع الركاب المؤكدين فقط</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <!-- أزرار نشر الرحلة أو الإلغاء -->
-        <div class="form-actions-row">
-          <a href="index.html" class="btn btn-secondary">إلغاء</a>
-          <button type="submit" class="btn btn-primary">تأكيد ونشر الرحلة</button>
+        <div class="al-card reputation">
+          <h2 class="h6 fw-bold">مراجعة البيانات</h2>
+          <p class="ride-meta" id="summary">3 مقاعد × 95 ج.م</p>
         </div>
-
       </form>
-    </div>
-  </main>
 
-  <!-- ====================================================================
-       تذييل الصفحة السفلي
-       ==================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 <strong>Along لمشاركة الرحلات</strong> &mdash; شارك رحلتك على طريقتك.</p>
-      <ul class="footer-links">
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="publish.html">انشر رحلة</a></li>
-        <li><a href="profile.html">الملف الشخصي</a></li>
-        <li><a href="login.html">تسجيل الدخول</a></li>
-        <li><a href="register.html">إنشاء حساب</a></li>
-      </ul>
-    </div>
-  </footer>
+      <div class="panel-foot">
+        <button type="submit" form="publish-form" class="btn btn-primary w-100">تأكيد ونشر الرحلة</button>
+      </div>
+    </section>
 
-  <!-- شريط التنقل الزجاجي العائم للموبايل -->
-  <div class="mobile-glass-dock-wrap">
-    <nav class="mobile-glass-dock" aria-label="شريط التنقل السريع">
-      <a href="index.html" class="dock-item" aria-label="الرئيسية">&#128205;</a>
-      <a href="profile.html#trips" class="dock-item" aria-label="رحلاتي">&#128197;</a>
-      <a href="publish.html" class="dock-item dock-publish" aria-label="انشر رحلة">+</a>
-      <a href="chat.html" class="dock-item" aria-label="المحادثات">&#128172;<span class="dock-badge">2</span></a>
-      <a href="profile.html" class="dock-item" aria-label="الملف الشخصي">&#128100;</a>
-    </nav>
+    <!-- الخريطة وأزرارها العائمة -->
+    <main class="map-area">
+      <div id="map" class="map" aria-label="خريطة الرحلات"></div>
+
+      <div class="map-overlay map-top">
+        <div class="d-flex gap-2">
+          <a class="pill-float text-dark" href="login.html">تسجيل الدخول</a>
+          <a class="pill-float d-none d-sm-inline-block bg-primary text-white border-0" href="register.html">إنشاء حساب</a>
+        </div>
+        <div class="pill-float"><span class="blue-dot"></span> الانطلاق: <span id="origin-city">الزقازيق</span></div>
+      </div>
+
+      <div class="map-overlay map-cities">
+          <button type="button" class="chip active" data-city="الزقازيق" data-lat="30.5877" data-lng="31.502">الزقازيق</button>
+          <button type="button" class="chip" data-city="القاهرة الجديدة" data-lat="30.0074" data-lng="31.4913">القاهرة الجديدة</button>
+          <button type="button" class="chip" data-city="القاهرة" data-lat="30.0444" data-lng="31.2357">القاهرة</button>
+          <button type="button" class="chip" data-city="الإسكندرية" data-lat="31.2194" data-lng="29.9416">الإسكندرية</button>
+      </div>
+
+      <div class="map-overlay map-tools">
+        <button type="button" class="round-btn" id="theme-btn" title="تبديل مظهر الخريطة" aria-label="تبديل مظهر الخريطة"><i class="bi bi-moon"></i></button>
+        <button type="button" class="round-btn" id="locate-btn" title="موقعي الحالي" aria-label="موقعي الحالي"><i class="bi bi-crosshair"></i></button>
+      </div>
+      <div id="map-hint" class="map-hint d-none"></div>
+    </main>
   </div>
 
+  <!-- الشريط العائم (يظهر في الموبايل) -->
+  <nav class="dock" aria-label="شريط التنقل">
+    <a class="rail-link" href="index.html" data-nav="explore" title="الرئيسية والخريطة" aria-label="الرئيسية والخريطة"><i class="bi bi-geo-alt"></i></a>
+    <a class="rail-link" href="index.html?mode=rides" data-nav="rides" title="رحلاتي" aria-label="رحلاتي"><i class="bi bi-calendar2-check"></i></a>
+    <a class="rail-link rail-publish active" href="publish.html" data-nav="publish" title="انشر رحلة" aria-label="انشر رحلة"><i class="bi bi-plus-lg"></i></a>
+    <a class="rail-link" href="chat.html" data-nav="chat" title="المحادثات" aria-label="المحادثات"><i class="bi bi-chat"></i><span class="unread">2</span></a>
+    <a class="rail-link" href="profile.html" data-nav="profile" title="الملف الشخصي" aria-label="الملف الشخصي"><i class="bi bi-person"></i></a>
+  </nav>
+
+  <!-- رسالة النجاح (Bootstrap Toast) -->
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+    <div id="publish-toast" class="toast text-bg-success" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body">تم التحقق من البيانات ونشر الرحلة (نسخة عرض ثابتة).</div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendor/maplibre/maplibre-gl.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

@@ -23,6 +23,7 @@ class VehicleResource extends JsonResource
             'plateNumber' => $this->plate_number,
             'plate_number' => $this->plate_number,
             'maxSeats' => $this->max_seats,
+            'maxPassengerSeats' => $this->max_seats,
             'max_seats' => $this->max_seats,
             'maxLuggageUnits' => $this->trunk_capacity_units,
             'trunkCapacityUnits' => $this->trunk_capacity_units,

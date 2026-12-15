@@ -16,6 +16,7 @@ class StoreVehicleRequest extends FormRequest
         $map = [
             'plateNumber' => 'plate_number',
             'maxSeats' => 'max_seats',
+            'maxPassengerSeats' => 'max_seats',
             'maxLuggageUnits' => 'trunk_capacity_units',
             'trunkCapacityUnits' => 'trunk_capacity_units',
             'trunkDesc' => 'trunk_description',

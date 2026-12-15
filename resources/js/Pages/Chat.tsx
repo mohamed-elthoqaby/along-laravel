@@ -35,7 +35,7 @@ interface ChatRoomItem {
   passenger: ChatUser;
   messages: Array<{
     id: string;
-    body: string;
+    content: string;
     isSystem: boolean;
     createdAt: string;
     senderId: string | null;
@@ -46,7 +46,7 @@ interface ChatMessageItem {
   id: string;
   roomId: string;
   senderId: string | null;
-  body: string;
+  content: string;
   isSystem: boolean;
   readAt: string | null;
   createdAt: string;
@@ -302,7 +302,7 @@ function ChatWorkspaceInner() {
       const res = await fetch(`/api/chats/${selectedRoomId}/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ body }),
+        body: JSON.stringify({ content: body }),
       });
       if (res.ok) {
         setText("");
@@ -433,7 +433,7 @@ function ChatWorkspaceInner() {
                         }`}
                       >
                         {lastMsg
-                          ? lastMsg.body
+                          ? lastMsg.content
                           : lang === "ar"
                           ? "لا توجد رسائل بعد"
                           : "No messages yet"}
@@ -525,7 +525,7 @@ function ChatWorkspaceInner() {
                   return (
                     <div key={m.id} className="flex justify-center">
                       <span className="rounded-full bg-[#E9EEF5] px-3 py-1 text-[11px] font-semibold text-[#5E6878]">
-                        {m.body}
+                        {m.content}
                       </span>
                     </div>
                   );
@@ -545,7 +545,7 @@ function ChatWorkspaceInner() {
                       }`}
                     >
                       <p className="whitespace-pre-wrap break-words leading-relaxed">
-                        {m.body}
+                        {m.content}
                       </p>
                       <p
                         className={`mt-1 text-[10px] ${

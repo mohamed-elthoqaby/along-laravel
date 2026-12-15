@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type * as GeoJSON from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Minus, Moon, Plus, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 export interface MapPointItem {
   id: string;
@@ -402,6 +402,13 @@ const AlongMapInner = memo(function AlongMapInner({
           ? Math.min(window.devicePixelRatio || 1, 2)
           : 1,
     });
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+    if (showControls) {
+      map.addControl(
+        new maplibregl.NavigationControl({ showCompass: false }),
+        "bottom-right"
+      );
+    }
 
     map.on("load", () => {
       syncNativeLayers(map);
@@ -596,45 +603,20 @@ const AlongMapInner = memo(function AlongMapInner({
     <div className="relative h-full w-full overflow-hidden">
       <div ref={containerRef} className="h-full w-full" />
 
-      {/* Unified Map Controls Stack (Zoom + / - & Light/Dark Toggle) */}
-      <div className="absolute bottom-[42dvh] end-3 z-10 flex flex-col items-center gap-2 lg:bottom-36 lg:end-3">
-        {showControls && (
-          <div className="flex flex-col overflow-hidden rounded-full border border-[#DCE3EE] bg-white/95 shadow-md backdrop-blur">
-            <button
-              type="button"
-              onClick={() => mapRef.current?.zoomIn({ duration: 220 })}
-              title="Zoom in"
-              aria-label="Zoom in"
-              className="flex h-10 w-10 items-center justify-center border-b border-[#DCE3EE] text-[#050412] transition hover:bg-[#EBF5FF] hover:text-[#1E90FF] active:scale-95"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => mapRef.current?.zoomOut({ duration: 220 })}
-              title="Zoom out"
-              aria-label="Zoom out"
-              className="flex h-10 w-10 items-center justify-center text-[#050412] transition hover:bg-[#EBF5FF] hover:text-[#1E90FF] active:scale-95"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-          </div>
+      {/* Crisp Light / Dark Vector Style Toggle */}
+      <button
+        type="button"
+        onClick={() => setMapTheme((t) => (t === "light" ? "dark" : "light"))}
+        title={`Switch to ${mapTheme === "light" ? "Dark" : "Light"} map`}
+        aria-label="Toggle map style"
+        className="absolute bottom-[42dvh] end-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE3EE] bg-white/95 text-[#050412] shadow-md backdrop-blur transition hover:bg-white active:scale-95 lg:bottom-36 lg:end-3"
+      >
+        {mapTheme === "light" ? (
+          <Moon className="h-4 w-4" />
+        ) : (
+          <Sun className="h-4 w-4 text-[#F59E0B]" />
         )}
-
-        <button
-          type="button"
-          onClick={() => setMapTheme((t) => (t === "light" ? "dark" : "light"))}
-          title={`Switch to ${mapTheme === "light" ? "Dark" : "Light"} map`}
-          aria-label="Toggle map style"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE3EE] bg-white/95 text-[#050412] shadow-md backdrop-blur transition hover:bg-white active:scale-95"
-        >
-          {mapTheme === "light" ? (
-            <Moon className="h-4 w-4" />
-          ) : (
-            <Sun className="h-4 w-4 text-[#F59E0B]" />
-          )}
-        </button>
-      </div>
+      </button>
     </div>
   );
 });

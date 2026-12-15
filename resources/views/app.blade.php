@@ -8,7 +8,7 @@
         />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta name="theme-color" content="#1E90FF" />
-        <title inertia>Along — Carpool Your Way</title>
+        <title inertia>Along — شارك رحلتك على طريقتك | Carpool your way.</title>
 
         <link rel="manifest" href="/manifest.json" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -4,12 +4,14 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { Link, router, usePage } from "@inertiajs/react";
 import {
   CalendarCheck,
+  LogIn,
   LogOut,
   MapPin,
   MessageCircle,
   Plus,
   Shield,
   User,
+  UserPlus,
 } from "lucide-react";
 import { AlongLogo } from "@/components/ui/AlongLogo";
 import { translateRole } from "@/lib/i18n";
@@ -297,7 +299,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {t.nav.toggleBadge}
             </button>
 
-            {user && (
+            {user ? (
               <>
                 <Link
                   href="/profile"
@@ -314,6 +316,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  title={t.nav.signIn}
+                  className={`flex flex-col items-center justify-center rounded-xl px-1.5 py-1.5 text-center text-[10px] font-bold transition ${
+                    isActive("/login")
+                      ? "bg-[#1E90FF] text-white"
+                      : "bg-[#EBF5FF] text-[#1E90FF] hover:bg-[#1E90FF] hover:text-white"
+                  }`}
+                >
+                  <LogIn className="h-4 w-4" />
+                  <span className="mt-0.5 leading-tight">{t.nav.signIn}</span>
+                </Link>
+                <Link
+                  href="/register"
+                  title={t.nav.join}
+                  className={`flex flex-col items-center justify-center rounded-xl px-1.5 py-1.5 text-center text-[10px] font-bold transition ${
+                    isActive("/register")
+                      ? "bg-[#1E90FF] text-white"
+                      : "bg-[#050412] text-white hover:opacity-90"
+                  }`}
+                >
+                  <UserPlus className="h-4 w-4" />
+                  <span className="mt-0.5 leading-tight">{t.nav.join}</span>
+                </Link>
               </>
             )}
           </div>
